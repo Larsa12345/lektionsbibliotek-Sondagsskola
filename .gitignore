@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Local secrets and environment files
+.env
+.env.*
+
+# Uploaded lesson files and local database files
+App_Data/
+*.mdf
+*.ldf
+*.db
