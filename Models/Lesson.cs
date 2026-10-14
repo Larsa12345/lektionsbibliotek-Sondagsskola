@@ -14,6 +14,9 @@ public class Lesson
     [StringLength(2000)]
     public string Description { get; set; } = string.Empty;
 
+
+    [RegularExpression("^(3-5|6-9|10-12|13-17)$",
+    ErrorMessage = "Välj en giltig åldersgrupp.")]
     [Required(ErrorMessage = "Åldersgrupp är obligatoriskt")]
     public string AgeGroup { get; set; } = string.Empty;
 
