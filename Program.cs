@@ -57,8 +57,8 @@ app.Use(async (context, next) =>
 });
 
 
-app.UseAuthorization();
 app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapStaticAssets();
 
