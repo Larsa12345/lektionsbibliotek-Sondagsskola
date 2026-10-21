@@ -1,0 +1,56 @@
+<!-- Views/Lessons/Create.cshtml -->
+@model Sondagsskola.Models.Lesson
+
+@{
+    ViewData["Title"] = "Registrera lektion";
+}
+
+<h1>Registrera lektion</h1>
+
+<form asp-controller="Lessons"
+      asp-action="Create"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Titel</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Beskrivning</label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AgeGroup" class="form-label">Åldersgrupp</label>
+        <select asp-for="AgeGroup" class="form-select">
+            <option value="">Välj åldersgrupp</option>
+            <option value="3-5">3–5 år</option>
+            <option value="6-9">6–9 år</option>
+            <option value="10-12">10–12 år</option>
+            <option value="13-17">13–17 år</option>
+        </select>
+        <span asp-validation-for="AgeGroup" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label for="file" class="form-label">Lektionsfil (PDF, PPT eller PPTX)</label>
+        <input type="file"
+               id="file"
+               name="file"
+               class="form-control"
+               accept=".pdf,.ppt,.pptx"
+               required />
+        <span class="text-danger">@Html.ValidationMessage("file")</span>
+        <div class="form-text">Maximal filstorlek: 100 MB.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Ladda upp lektion
+    </button>
+</form>

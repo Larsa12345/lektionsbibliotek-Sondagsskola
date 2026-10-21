@@ -1,0 +1,49 @@
+
+@model IEnumerable<Sondagsskola.Models.Lesson>
+
+@{
+    ViewData["Title"] = "Lektionsbibliotek";
+}
+
+<h1 class="mb-4">Lektionsbibliotek</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Det finns inga lektioner i biblioteket ännu.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Titel</th>
+                    <th>Beskrivning</th>
+                    <th>Åldersgrupp</th>
+                    <th>Lärare</th>
+                    <th>Filnamn</th>
+                    <th>Datum</th>
+                    <th>Fil</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var lesson in Model)
+                {
+                    <tr>
+                        <td>@lesson.Title</td>
+                        <td>@lesson.Description</td>
+                        <td>@lesson.AgeGroup</td>
+                        <td>@lesson.TeacherName</td>
+                        <td>@lesson.FileName</td>
+                        <td>@lesson.DateAdded.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <a asp-controller="Lessons" asp-action="Download" asp-route-id="@lesson.Id" class="btn btn-sm btn-primary">Ladda ner</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
