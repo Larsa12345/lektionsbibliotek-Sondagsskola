@@ -3,14 +3,67 @@
 
 @{
     ViewData["Title"] = "Lektionsbibliotek";
+
+    var searchString = ViewData["SearchString"] as string ?? "";
+    var ageGroup = ViewData[ "AgeGroup"] as string ?? "";
 }
 
 <h1 class="mb-4">Lektionsbibliotek</h1>
 
+<form asp-controller="Lessons"
+      asp-action="Index"
+      method="get"
+      class="row g-3 mb-4">
+
+    <div class="col-md-5">
+        <label for="searchString" class="form-label">
+            Sök efter titel
+        </label>
+        <input type="text"
+               id="searchString"
+               name="searchString"
+               value="@searchString"
+               class="form-control"
+               placeholder="Ange lektionens titel" />
+    </div>
+
+    <div class="col-md-4">
+        <label for="ageGroup" class="form-label">
+            Åldersgrupp
+        </label>
+        <select id="ageGroup"
+                name="ageGroup"
+                class="form-select">
+            <option value="">Alla åldersgrupper</option>
+            <option value="3-5" selected="@(ageGroup == "3-5")">3–5 år</option>
+            <option value="6-9" selected="@(ageGroup == "6-9")">6–9 år</option>
+            <option value="10-12" selected="@(ageGroup == "10-12")">10–12 år</option>
+            <option value="13-17" selected="@(ageGroup == "13-17")">13–17 år</option>
+        </select>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary">
+            Sök
+        </button>
+        <a asp-controller="Lessons"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Rensa
+        </a>
+    </div>
+</form>
+
+<p>
+    Antal lektioner:
+    <strong>@Model.Count()</strong>
+</p>
+
 @if (!Model.Any())
 {
     <div class="alert alert-info">
-        Det finns inga lektioner i biblioteket ännu.
+        Inga lektioner hittades.
+        Prova att ändra sökningen eller åldersgruppen.
     </div>
 }
 else
@@ -39,7 +92,12 @@ else
                         <td>@lesson.FileName</td>
                         <td>@lesson.DateAdded.ToString("yyyy-MM-dd")</td>
                         <td>
-                            <a asp-controller="Lessons" asp-action="Download" asp-route-id="@lesson.Id" class="btn btn-sm btn-primary">Ladda ner</a>
+                            <a asp-controller="Lessons"
+                               asp-action="Download"
+                               asp-route-id="@lesson.Id"
+                               class="btn btn-sm btn-primary">
+                                Ladda ner
+                            </a>
                         </td>
                     </tr>
                 }
@@ -47,3 +105,4 @@ else
         </table>
     </div>
 }
+

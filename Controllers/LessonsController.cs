@@ -24,10 +24,30 @@ public class LessonsController : Controller
 
     [HttpGet]
     public async Task<IActionResult> Index(
+        string? searchString,
+        string? ageGroup,
         CancellationToken cancellationToken)
     {
-        var lessons = await _context.Lessons
-            .AsNoTracking()
+        var query = _context.Lessons.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(searchString))
+        {
+            var search = searchString.Trim();
+
+            query = query.Where(lesson =>
+                lesson.Title.Contains(search));
+        }
+
+        if (!string.IsNullOrWhiteSpace(ageGroup))
+        {
+            query = query.Where(lesson =>
+                lesson.AgeGroup == ageGroup);
+        }
+
+        ViewData["SearchString"] = searchString;
+        ViewData["AgeGroup"] = ageGroup;
+
+        var lessons = await query
             .OrderByDescending(lesson => lesson.DateAdded)
             .ToListAsync(cancellationToken);
 
