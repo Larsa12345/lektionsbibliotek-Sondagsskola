@@ -1,0 +1,52 @@
+
+@model Sondagsskola.Models.Lesson
+
+@{
+    ViewData["Title"] = "Lektionsdetaljer";
+}
+
+<h1 class="mb-4">Lektionsdetaljer</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title h4">@Model.Title</h2>
+
+        <p class="card-text">
+            @Model.Description
+        </p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Åldersgrupp</dt>
+            <dd class="col-sm-9">@Model.AgeGroup</dd>
+
+            <dt class="col-sm-3">Lärare</dt>
+            <dd class="col-sm-9">@Model.TeacherName</dd>
+
+            <dt class="col-sm-3">Datum</dt>
+            <dd class="col-sm-9">
+                @Model.DateAdded.ToString("yyyy-MM-dd")
+            </dd>
+
+            <dt class="col-sm-3">Filnamn</dt>
+            <dd class="col-sm-9">@Model.FileName</dd>
+
+            <dt class="col-sm-3">Filstorlek</dt>
+            <dd class="col-sm-9">
+                @((Model.FileSize / 1024.0 / 1024.0).ToString("0.##")) MB
+            </dd>
+        </dl>
+
+        <a asp-controller="Lessons"
+           asp-action="Download"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            Ladda ner fil
+        </a>
+
+        <a asp-controller="Lessons"
+           asp-action="Index"
+           class="btn btn-outline-secondary ms-2">
+            Tillbaka till biblioteket
+        </a>
+    </div>
+</div>

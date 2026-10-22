@@ -55,6 +55,22 @@ public class LessonsController : Controller
     }
     
     [HttpGet]
+    public async Task<IActionResult> Details(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var lesson = await _context.Lessons
+            .AsNoTracking()
+            .FirstOrDefaultAsync(lesson => lesson.Id == id, cancellationToken);
+
+        if (lesson is null)
+        {
+            return NotFound();
+        }
+
+        return View(lesson);
+    }
+    [HttpGet]
     public async Task<IActionResult> Download(
         int id,
         CancellationToken cancellationToken)

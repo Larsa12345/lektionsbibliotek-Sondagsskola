@@ -85,7 +85,7 @@ else
                 @foreach (var lesson in Model)
                 {
                     <tr>
-                        <td>@lesson.Title</td>
+                        <td><a asp-controller="Lessons" asp-action="Details" asp-route-id="@lesson.Id">@lesson.Title</a></td>
                         <td>@lesson.Description</td>
                         <td>@lesson.AgeGroup</td>
                         <td>@lesson.TeacherName</td>
