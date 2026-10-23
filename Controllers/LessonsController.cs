@@ -98,9 +98,9 @@ public class LessonsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [RequestSizeLimit(105L * 1024L * 1024L)]
+    [RequestSizeLimit(110L * 1024L * 1024L)]
     [RequestFormLimits(
-        MultipartBodyLengthLimit = 105L * 1024L * 1024L)]
+        MultipartBodyLengthLimit = 110L * 1024L * 1024L)]
     public async Task<IActionResult> Create(
         Lesson lesson,
         IFormFile? file,
@@ -114,17 +114,36 @@ public class LessonsController : Controller
         ModelState.Remove(nameof(Lesson.DateAdded));
         ModelState.Remove(nameof(Lesson.TeacherName));
 
-        if (file is null || file.Length == 0)
+        if (file is null )
         {
             ModelState.AddModelError(
                 "file",
-                "Välj en fil som inte är tom.");
+                "Välj en fil att ladda upp.");
         }
-        else if (file.Length > LessonFileValidator.MaxFileSize)
+        else
         {
-            ModelState.AddModelError(
-                "file",
-                "Filen får vara högst 100 MB.");
+            var extension = Path.GetExtension(file.FileName);
+
+            if (!extension.Equals(".pdf", StringComparison.OrdinalIgnoreCase) &&
+               !extension.Equals(".ppt", StringComparison.OrdinalIgnoreCase) &&
+               !extension.Equals(".pptx", StringComparison.OrdinalIgnoreCase))
+            {
+                ModelState.AddModelError(
+                   "file",
+                   "Filtypen stöds inte. Välj en PDF-, PPT- eller PPTX-fil.");
+            }
+            else if (file.Length == 0)
+            {
+                ModelState.AddModelError(
+                   "file",
+                   "Filen får inte vara tom.");
+            }
+            else if (file.Length > LessonFileValidator.MaxFileSize)
+            {
+               ModelState.AddModelError(
+                  "file",
+                  "Filen får vara högst 100 MB.");
+            }
         }
 
         if (!ModelState.IsValid)
@@ -159,11 +178,11 @@ public class LessonsController : Controller
             safeFileName = safeFileName[^225..];
         }
 
-        var extension = Path.GetExtension(safeFileName);
+        var safeExtension = Path.GetExtension(safeFileName);
 
         lesson.FileName = safeFileName;
-        lesson.StoredFileName = $"{Guid.NewGuid():N}{extension}";
-        lesson.ContentType = extension.ToLowerInvariant() switch
+        lesson.StoredFileName = $"{Guid.NewGuid():N}{safeExtension}";
+        lesson.ContentType = safeExtension.ToLowerInvariant() switch
         {
             ".pdf" => "application/pdf",
             ".ppt" => "application/vnd.ms-powerpoint",

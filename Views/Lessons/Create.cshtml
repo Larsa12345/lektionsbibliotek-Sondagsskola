@@ -48,9 +48,42 @@
                required />
         <span class="text-danger">@Html.ValidationMessage("file")</span>
         <div class="form-text">Maximal filstorlek: 100 MB.</div>
+        <div id="fileSizeError" class="text-danger mt-2" role="alert" aria-live="polite" style="display: none;">Filen får vara högst 100 MB. Välj en mindre fil.</div>
     </div>
 
     <button type="submit" class="btn btn-primary">
         Ladda upp lektion
     </button>
 </form>
+
+<script>
+    (() => {
+        const maxFileSize = 100 * 1024 * 1024;
+        const fileInput = document.getElementById("file");
+        const errorMessage = document.getElementById("fileSizeError");
+        const form = fileInput.form;
+
+        function validateFileSize() {
+            const file = fileInput.files[0];
+            const isTooLarge = file && file.size > maxFileSize;
+
+            errorMessage.style.display = isTooLarge ? "block" : "none";
+            fileInput.setCustomValidity(
+                isTooLarge
+                    ? "Filen får vara högst 100 MB."
+                    : ""
+            );
+
+            return !isTooLarge;
+        }
+
+        fileInput.addEventListener("change", validateFileSize);
+
+        form.addEventListener("submit", (event) => {
+            if (!validateFileSize()) {
+                event.preventDefault();
+                fileInput.reportValidity();
+            }
+        });
+    })();
+</script>
