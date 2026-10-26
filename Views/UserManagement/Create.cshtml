@@ -1,0 +1,57 @@
+
+@model Sondagsskola.Models.CreateTeacherViewModel
+
+@{
+    ViewData["Title"] = "Skapa lärarkonto";
+}
+
+<h1 class="mb-4">Skapa lärarkonto</h1>
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <form asp-controller="UserManagement"
+              asp-action="Create"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email"
+                       class="form-control"
+                       autocomplete="email" />
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password"
+                       class="form-control"
+                       autocomplete="new-password" />
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+
+                <div class="form-text">
+                    Minst 8 tecken, inklusive stor bokstav, liten bokstav
+                    och en siffra.
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                Kontot skapas med rollen Lärare.
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Skapa konto
+            </button>
+
+            <a asp-controller="UserManagement"
+               asp-action="Index"
+               class="btn btn-outline-secondary ms-2">
+                Tillbaka
+            </a>
+        </form>
+    </div>
+</div>

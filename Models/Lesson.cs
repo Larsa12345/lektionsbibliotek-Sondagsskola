@@ -39,4 +39,6 @@ public class Lesson
     public string ContentType { get; set; } = string.Empty;
 
     public long FileSize { get; set; }
+
+    public byte[] FileContent { get; set; } = Array.Empty<byte>();
 }
