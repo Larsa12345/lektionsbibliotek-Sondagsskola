@@ -1,8 +1,290 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@{
+    ViewData["Title"] = "Hem";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="home-hero">
+    <div class="home-hero-content">
+        <span class="home-eyebrow">SÖNDAGSSKOLA · LÄRANDE OCH GEMENSKAP</span>
+
+        <h1 class="home-title">
+            <span class="home-title-welcome">Välkommen till</span>
+            <span class="home-title-name">Söndagsskola</span>
+            <span class="home-title-library">Lektionsbibliotek</span>
+        </h1>
+
+        <p class="home-description">
+            Upptäck inspirerande lektioner och pedagogiskt material
+            för söndagsskolan. Hitta innehåll som passar barnens
+            ålder och gör varje lektion till en meningsfull stund.
+        </p>
+
+        <div class="home-actions">
+            <a asp-controller="Lessons"
+               asp-action="Index"
+               class="btn btn-primary btn-lg">
+                Utforska lektionsbiblioteket
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <p class="home-note">
+            Samlat undervisningsmaterial för olika åldersgrupper
+        </p>
+    </div>
+
+    <div class="home-visual" aria-hidden="true">
+        <div class="home-visual-circle">
+            <img src="~/images/sondagskola logo.jpg"
+                 alt="Söndagsskola"
+                 class="home-logo" />
+        </div>
+        <div class="home-decoration home-decoration-one"></div>
+        <div class="home-decoration home-decoration-two"></div>
+    </div>
+</section>
+
+<section class="home-features">
+    <div class="home-section-heading">
+        <span class="home-section-label">UPPTÄCK OCH LÄR</span>
+        <h2>Enklare att hitta rätt lektion</h2>
+        <p class="text-muted">
+            Allt samlat på ett ställe för en smidig undervisningsplanering.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <article class="home-feature-card h-100">
+                <div class="home-feature-icon">01</div>
+                <h3>Hitta lektioner</h3>
+                <p>
+                    Utforska biblioteket och sök efter lektioner
+                    utifrån deras titel.
+                </p>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="home-feature-card h-100">
+                <div class="home-feature-icon">02</div>
+                <h3>Välj åldersgrupp</h3>
+                <p>
+                    Filtrera materialet för att hitta lektioner
+                    som passar olika åldrar.
+                </p>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="home-feature-card h-100">
+                <div class="home-feature-icon">03</div>
+                <h3>Använd materialet</h3>
+                <p>
+                    Läs lektionsinformationen och ladda ner
+                    tillhörande undervisningsfiler.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<style>
+    .home-hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+        gap: 3rem;
+        padding: 3.5rem 0 4rem;
+    }
+
+    .home-hero-content {
+        min-width: 0;
+    }
+
+    .home-eyebrow,
+    .home-section-label {
+        color: #008F7D;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .home-hero h1.home-title {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.02rem;
+        margin: 1.25rem 0;
+        color: #294783;
+        font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+        font-weight: 750;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+    }
+
+    .home-hero h1.home-title span {
+        display: block;
+    }
+
+    .home-hero h1.home-title .home-title-welcome {
+        color: #294783;
+    }
+
+    .home-hero h1.home-title .home-title-name,
+    .home-hero h1.home-title .home-title-library {
+        color: #008F7D;
+    }
+
+    @@media (max-width: 767.98px) {
+    .home-hero h1.home-title {
+        font-size: clamp(2.1rem, 8vw, 2.8rem);
+    }
+}
+
+    .home-description {
+        max-width: 590px;
+        color: #667085;
+        font-size: 1.08rem;
+        line-height: 1.9;
+    }
+
+    .home-actions {
+        margin-top: 1.75rem;
+    }
+
+    .home-actions .btn {
+        white-space: normal;
+    }
+
+    .home-note {
+        margin-top: 1.25rem;
+        color: #667085;
+        font-size: 0.85rem;
+    }
+
+    .home-visual {
+        position: relative;
+        display: flex;
+        min-height: 320px;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 28px;
+        background: #F3F8FC;
+    }
+
+    .home-visual-circle {
+        z-index: 1;
+        display: flex;
+        width: min(260px, 75%);
+        aspect-ratio: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #DCE8F2;
+        border-radius: 50%;
+        background: #FFFFFF;
+        box-shadow: 0 15px 45px rgba(41, 71, 131, 0.10);
+        text-align: center;
+    }
+
+    .home-logo {
+        display: block;
+        width: 82%;
+        height: 82%;
+        object-fit: contain;
+        border-radius: 50%;
+    }
+
+    .home-decoration {
+        position: absolute;
+        border-radius: 50%;
+        background: #00C7AD;
+        opacity: 0.65;
+    }
+
+    .home-decoration-one {
+        top: 12%;
+        right: 12%;
+        width: 24px;
+        height: 24px;
+    }
+
+    .home-decoration-two {
+        bottom: 13%;
+        left: 12%;
+        width: 15px;
+        height: 15px;
+    }
+
+    .home-features {
+        padding: 2.5rem 0 3rem;
+        border-top: 1px solid #E3E8EF;
+    }
+
+    .home-section-heading {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .home-section-heading h2 {
+        margin: 0.6rem 0;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .home-feature-card {
+        padding: 1.75rem;
+        border: 1px solid #E3E8EF;
+        border-radius: 14px;
+        background: #FFFFFF;
+        transition: transform 0.2s ease, border-color 0.2s ease,
+                    box-shadow 0.2s ease;
+    }
+
+    .home-feature-card:hover {
+        transform: translateY(-3px);
+        border-color: #00C7AD;
+        box-shadow: 0 8px 24px rgba(41, 71, 131, 0.07);
+    }
+
+    .home-feature-icon {
+        display: flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        border-radius: 12px;
+        background: #E5FAF6;
+        color: #008F7D;
+        font-weight: 750;
+    }
+
+    .home-feature-card h3 {
+        margin-bottom: 0.75rem;
+        font-size: 1.15rem;
+    }
+
+    .home-feature-card p {
+        margin-bottom: 0;
+        color: #667085;
+        line-height: 1.8;
+    }
+
+    @@media (max-width: 767.98px) {
+        .home-hero {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 2rem 0 2.5rem;
+        }
+
+        .home-visual {
+            min-height: 270px;
+        }
+
+        .home-features {
+            padding-top: 2rem;
+        }
+    }
+</style>

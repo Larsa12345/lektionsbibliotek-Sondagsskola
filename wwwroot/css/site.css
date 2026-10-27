@@ -1,31 +1,751 @@
+
+:root {
+    --brand-blue: #294783;
+    --brand-turquoise: #00C7AD;
+    --brand-white: #FFFFFF;
+    --text-main: #243247;
+    --text-muted: #667085;
+    --page-background: #FFFFFF;
+    --border-color: #E3E8EF;
+    --soft-background: #F5F8FC;
+}
+
+/* Grundinställningar */
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    margin-bottom: 60px;
+    background-color: var(--page-background);
+    color: var(--text-main);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Rubriker */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--brand-blue);
+    font-weight: 600;
+    line-height: 1.3;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h1 {
+    margin-bottom: 1.25rem;
+}
+
+/* Länkar */
+a {
+    color: var(--brand-blue);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #00A992;
+    text-decoration: underline;
+}
+
+/* Knappar */
+.btn-primary {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+    color: var(--brand-white);
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #203968;
+    border-color: #203968;
+    color: var(--brand-white);
+}
+
+.btn-success {
+    background-color: var(--brand-turquoise);
+    border-color: var(--brand-turquoise);
+    color: #163A3A;
+}
+
+.btn-success:hover {
+    background-color: #00B39C;
+    border-color: #00B39C;
+    color: #163A3A;
+}
+
+.btn-outline-primary {
+    color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+    color: var(--brand-white);
+}
+
+/* Fokusmarkering för tangentbord och formulär */
+.btn:focus-visible,
+.btn:active:focus,
+.btn-link.nav-link:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem var(--brand-white),
+                0 0 0 0.4rem var(--brand-turquoise);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--brand-turquoise);
+}
+
+/* Formulär */
+.form-label {
+    color: var(--brand-blue);
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    border-color: #CDD5E0;
+    border-radius: 0.5rem;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--text-muted);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* Kort och paneler */
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.2rem 0.75rem rgba(41, 71, 131, 0.06);
+}
+
+.card-header {
+    background-color: var(--soft-background);
+    color: var(--brand-blue);
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+}
+
+/* Tabeller */
+.table thead th {
+    color: var(--brand-blue);
+    border-bottom-color: var(--brand-turquoise);
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.75rem;
+}
+
+/* Meddelanden */
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Sidfot */
+footer.footer {
+    background-color: var(--brand-white);
+    border-top: 2px solid var(--brand-turquoise) !important;
+    color: var(--text-muted);
+    padding: 1rem 0;
+}
+
+/* Mobilanpassning */
+@media (max-width: 767.98px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .btn {
+        max-width: 100%;
+    }
+}
+
+
+
+/* Login page */
+.login-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 3rem 1rem;
+}
+
+.login-page > .container {
+    max-width: 100%;
+}
+
+.login-page .row {
+    width: 100%;
+    margin: 0;
+}
+
+.login-page .col-12 {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.login-card {
+    overflow: hidden;
+    border-radius: 22px;
+    background: #fff;
+}
+
+.login-card-header {
+    padding: 3.5rem 2rem 2.5rem;
+    background: #f5f8fc;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.login-card-header h1 {
+    color: #294783;
+    font-weight: 700;
+    font-size: 2.2rem;
+}
+
+.login-card-header p {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+.login-logo {
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #294783;
+    border: 4px solid #d9f8f3;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.login-card .card-body {
+    padding: 3rem !important;
+}
+
+.login-card .form-floating {
+    margin-bottom: 1.5rem !important;
+}
+
+.login-card .form-control {
+    min-height: 62px;
+    border-radius: 12px;
+    border-color: #d8e0ec;
+    font-size: 1.05rem;
+}
+
+.login-card .form-control:focus {
+    border-color: #00c7ad;
+    box-shadow: 0 0 0 .2rem rgba(0, 199, 173, .16);
+}
+
+.login-card .form-check-input:checked {
+    background-color: #294783;
+    border-color: #294783;
+}
+
+.login-submit {
+    min-height: 58px;
+    padding: .9rem 1rem;
+    border: none;
+    border-radius: 12px;
+    background: #294783;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.login-submit:hover {
+    background: #203766;
+    transform: translateY(-1px);
+}
+
+.login-link {
+    color: #294783;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    color: #008f7d;
+    text-decoration: underline;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #64748b;
+    font-size: .95rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+@media (max-width: 576px) {
+    .login-page {
+        min-height: auto;
+        padding: 1.5rem .75rem;
+    }
+
+    .login-card-header {
+        padding: 2.5rem 1rem 1.75rem;
+    }
+
+    .login-card-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .login-card .card-body {
+        padding: 1.5rem !important;
+    }
+}
+
+
+/* Teacher management page */
+.teacher-management-page {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 75vh;
+    color: #243247;
+}
+
+.management-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+    color: #008f7d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.management-title {
+    color: #294783;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 750;
+}
+
+.management-subtitle {
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.management-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid #294783;
+    border-radius: 10px;
+    background: #294783;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.management-primary-btn:hover,
+.management-primary-btn:focus {
+    border-color: #203766;
+    background: #203766;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.management-alert {
+    border-radius: 12px;
+}
+
+.management-card {
+    overflow: hidden;
+    border: 1px solid #e5ebf3;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(41, 71, 131, 0.07);
+}
+
+.management-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 1.75rem;
+    border-bottom: 1px solid #e8edf5;
+    background: #f7f9fc;
+}
+
+.management-card-header h2 {
+    color: #294783;
+    font-weight: 700;
+}
+
+.teacher-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: #e5f8f5;
+    color: #087f72;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.management-table {
+    font-size: 0.98rem;
+}
+
+.management-table thead th {
+    padding: 1.1rem 1.75rem;
+    border-bottom: 1px solid #e5ebf3;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.management-table tbody td {
+    padding: 1.25rem 1.75rem;
+    border-color: #edf1f6;
+    color: #334155;
+}
+
+.management-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.management-table tbody tr:hover {
+    background: #f7fafc;
+}
+
+.teacher-email {
+    color: #294783;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-confirmed {
+    background: #e7f8ef;
+    color: #18794e;
+}
+
+.status-pending {
+    background: #fff5df;
+    color: #946200;
+}
+
+.management-empty-state {
+    padding: 4rem 1.5rem;
+    text-align: center;
+}
+
+.empty-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.25rem;
+    border-radius: 18px;
+    background: #e5f8f5;
+    color: #087f72;
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+.management-empty-state h3 {
+    color: #294783;
+    font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+    .teacher-management-page {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    .management-card-header {
+        align-items: flex-start;
+        padding: 1.25rem;
+    }
+
+    .management-table thead th,
+    .management-table tbody td {
+        padding: 1rem;
+    }
+
+    .management-table {
+        font-size: 0.9rem;
+    }
+
+    .management-primary-btn {
+        width: 100%;
+    }
+}
+
+
+/* Create teacher account page */
+.create-teacher-card {
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    overflow: hidden;
+    border: 1px solid #e5ebf3;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(41, 71, 131, 0.07);
+}
+
+.create-teacher-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e8edf5;
+    background: #f7f9fc;
+}
+
+.create-teacher-card-header h2 {
+    color: #294783;
+    font-weight: 700;
+}
+
+.create-teacher-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #e5f8f5;
+    color: #087f72;
+    font-size: 1.8rem;
+}
+
+.create-teacher-card-body {
+    padding: 2rem;
+}
+
+.create-teacher-label {
+    margin-bottom: 0.65rem;
+    color: #294783;
+    font-weight: 600;
+}
+
+.create-teacher-input {
+    min-height: 56px;
+    padding: 0.85rem 1rem;
+    border: 1px solid #d8e0ec;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.create-teacher-input:focus {
+    border-color: #00c7ad;
+    box-shadow: 0 0 0 0.2rem rgba(0, 199, 173, 0.16);
+}
+
+.create-teacher-help {
+    color: #64748b;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.create-teacher-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid #ccefe9;
+    border-radius: 12px;
+    background: #f0fbf9;
+    color: #285c58;
+}
+
+.create-teacher-info-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #d5f5ee;
+    color: #087f72;
+    font-weight: 700;
+}
+
+.create-teacher-info strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #087f72;
+}
+
+.create-teacher-info p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.create-teacher-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.teacher-management-page {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.teacher-management-page > div:first-child {
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.teacher-management-page .create-teacher-card {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.create-teacher-card .create-teacher-card-header,
+.create-teacher-card .create-teacher-card-body {
+    text-align: left;
+}
+
+
+.validation-summary:empty {
+    display: none;
+}
+
+@media (max-width: 576px) {
+    .create-teacher-card-header {
+        padding: 1.25rem;
+    }
+
+    .create-teacher-card-body {
+        padding: 1.25rem;
+    }
+
+    .create-teacher-card .management-primary-btn,
+    .create-teacher-back-btn {
+        width: 100%;
+    }
+
+    .teacher-management-page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+
+/* Fix layout of Hantera lärare page */
+.teacher-management-page:has(.management-card) {
+    display: block;
+    width: 100%;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.teacher-management-page:has(.management-card) > div:first-child {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+}
+
+.teacher-management-page:has(.management-card) .management-card {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.teacher-management-page:has(.management-card) .management-card-header {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 767.98px) {
+    .teacher-management-page:has(.management-card) {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .teacher-management-page:has(.management-card) .management-card-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }
