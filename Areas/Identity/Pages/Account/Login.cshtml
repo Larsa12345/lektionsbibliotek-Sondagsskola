@@ -1,0 +1,124 @@
+﻿
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Logga in";
+}
+
+<div class="login-page py-5">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-12 col-lg-8 col-xl-7">
+                <div class="login-card card border-0 shadow-sm">
+                    <div class="login-card-header text-center">
+                        <div class="login-logo mx-auto mb-3">
+                            <span>SL</span>
+                        </div>
+                        <h1 class="h3 mb-2">Välkommen tillbaka!</h1>
+                        <p class="mb-0">
+                            Logga in för att komma åt lektionsbiblioteket.
+                        </p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <form id="account" method="post">
+                            <div asp-validation-summary="ModelOnly"
+                                 class="alert alert-danger"
+                                 role="alert"></div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="Input.Email"
+                                       class="form-control"
+                                       autocomplete="username"
+                                       aria-required="true"
+                                       placeholder="namn@exempel.se" />
+                                <label asp-for="Input.Email">E-postadress</label>
+                                <span asp-validation-for="Input.Email"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="Input.Password"
+                                       class="form-control"
+                                       autocomplete="current-password"
+                                       aria-required="true"
+                                       placeholder="Lösenord" />
+                                <label asp-for="Input.Password">Lösenord</label>
+                                <span asp-validation-for="Input.Password"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           asp-for="Input.RememberMe" />
+                                    <label class="form-check-label"
+                                           asp-for="Input.RememberMe">
+                                        Kom ihåg mig
+                                    </label>
+                                </div>
+
+                                <a id="forgot-password"
+                                   asp-page="./ForgotPassword"
+                                   class="login-link">
+                                    Glömt lösenord?
+                                </a>
+                            </div>
+
+                            <button id="login-submit"
+                                    type="submit"
+                                    class="btn btn-primary btn-lg w-100 login-submit">
+                                Logga in
+                            </button>
+
+                            <div class="text-center mt-4">
+                                <p class="small text-muted mb-2">
+                                    Har du problem med att logga in?
+                                </p>
+                                <a id="resend-confirmation"
+                                   asp-page="./ResendEmailConfirmation"
+                                   class="login-link small">
+                                    Skicka bekräftelsemejlet igen
+                                </a>
+                            </div>
+                        </form>
+
+                        @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+                        {
+                            <div class="login-divider my-4">
+                                <span>eller logga in med</span>
+                            </div>
+
+                            <form id="external-account"
+                                  asp-page="./ExternalLogin"
+                                  asp-route-returnUrl="@Model.ReturnUrl"
+                                  method="post">
+                                <div class="d-grid gap-2">
+                                    @foreach (var provider in Model.ExternalLogins!)
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-outline-secondary"
+                                                name="provider"
+                                                value="@provider.Name"
+                                                title="Logga in med @provider.DisplayName">
+                                            @provider.DisplayName
+                                        </button>
+                                    }
+                                </div>
+                            </form>
+                        }
+                    </div>
+                </div>
+
+                <p class="text-center text-muted small mt-4">
+                    Söndagsskola · Digitalt lektionsbibliotek
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

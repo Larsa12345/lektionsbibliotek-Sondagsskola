@@ -1,66 +1,365 @@
-<!-- Views/Lessons/Create.cshtml -->
+
 @model Sondagsskola.Models.Lesson
 
 @{
     ViewData["Title"] = "Registrera lektion";
 }
 
-<h1>Registrera lektion</h1>
+<div class="create-lesson-page">
+    <div class="create-heading">
+        <a asp-controller="Lessons"
+           asp-action="Index"
+           class="create-back-link">
+            <span aria-hidden="true">←</span>
+            Tillbaka till lektionsbiblioteket
+        </a>
 
-<form asp-controller="Lessons"
-      asp-action="Create"
-      method="post"
-      enctype="multipart/form-data">
-
-    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-    <div class="mb-3">
-        <label asp-for="Title" class="form-label">Titel</label>
-        <input asp-for="Title" class="form-control" />
-        <span asp-validation-for="Title" class="text-danger"></span>
+        <span class="create-eyebrow">LEKTIONSBIBLIOTEK</span>
+        <h1>Registrera lektion</h1>
+        <p>Lägg till en ny lektion och ladda upp undervisningsmaterial.</p>
     </div>
 
-    <div class="mb-3">
-        <label asp-for="Description" class="form-label">Beskrivning</label>
-        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
-        <span asp-validation-for="Description" class="text-danger"></span>
-    </div>
+    <section class="create-card">
+        <div class="create-card-header">
+            <div class="create-icon" aria-hidden="true">📚</div>
+            <div>
+                <h2>Ny lektion</h2>
+                <p>Fyll i informationen och välj en lektionsfil.</p>
+            </div>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="AgeGroup" class="form-label">Åldersgrupp</label>
-        <select asp-for="AgeGroup" class="form-select">
-            <option value="">Välj åldersgrupp</option>
-            <option value="3-5">3–5 år</option>
-            <option value="6-9">6–9 år</option>
-            <option value="10-12">10–12 år</option>
-            <option value="13-17">13–17 år</option>
-        </select>
-        <span asp-validation-for="AgeGroup" class="text-danger"></span>
-    </div>
+        <form asp-controller="Lessons"
+              asp-action="Create"
+              method="post"
+              enctype="multipart/form-data">
 
-    <div class="mb-3">
-        <label for="file" class="form-label">Lektionsfil (PDF, PPT eller PPTX)</label>
-        <input type="file"
-               id="file"
-               name="file"
-               class="form-control"
-               accept=".pdf,.ppt,.pptx"
-               required />
-        <span class="text-danger">@Html.ValidationMessage("file")</span>
-        <div class="form-text">Maximal filstorlek: 100 MB.</div>
-        <div id="fileSizeError" class="text-danger mt-2" role="alert" aria-live="polite" style="display: none;">Filen får vara högst 100 MB. Välj en mindre fil.</div>
-    </div>
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary text-danger mb-3"></div>
 
-    <button type="submit" class="btn btn-primary">
-        Ladda upp lektion
-    </button>
-</form>
+            <div class="create-form-body">
+                <div class="mb-4">
+                    <label asp-for="Title" class="form-label">
+                        Titel <span class="required-mark">*</span>
+                    </label>
+                    <input asp-for="Title"
+                           class="form-control"
+                           placeholder="Ange lektionens titel" />
+                    <span asp-validation-for="Title"
+                          class="text-danger field-validation"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label">
+                        Beskrivning <span class="required-mark">*</span>
+                    </label>
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Beskriv lektionens innehåll och mål"></textarea>
+                    <span asp-validation-for="Description"
+                          class="text-danger field-validation"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="AgeGroup" class="form-label">
+                        Åldersgrupp <span class="required-mark">*</span>
+                    </label>
+                    <select asp-for="AgeGroup" class="form-select">
+                        <option value="">Välj åldersgrupp</option>
+                        <option value="3-5">3–5 år</option>
+                        <option value="6-9">6–9 år</option>
+                        <option value="10-12">10–12 år</option>
+                        <option value="13-17">13–17 år</option>
+                    </select>
+                    <span asp-validation-for="AgeGroup"
+                          class="text-danger field-validation"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label for="file" class="form-label">
+                        Lektionsfil <span class="required-mark">*</span>
+                    </label>
+
+                    <div class="upload-area">
+                        <div class="upload-symbol" aria-hidden="true">↑</div>
+                        <p class="upload-title">Välj en fil från din enhet</p>
+                        <p class="upload-description">
+                            Tillåtna format: PDF, PPT och PPTX
+                        </p>
+
+                        <input type="file"
+                               id="file"
+                               name="file"
+                               class="form-control"
+                               accept=".pdf,.ppt,.pptx"
+                               required
+                               aria-describedby="fileHelp fileSizeError" />
+
+                        <div id="fileHelp" class="form-text">
+                            Maximal filstorlek: 100 MB.
+                        </div>
+                    </div>
+
+                    <span class="text-danger field-validation">
+                        @Html.ValidationMessage("file")
+                    </span>
+
+                    <div id="fileSizeError"
+                         class="text-danger mt-2"
+                         role="alert"
+                         aria-live="polite"
+                         style="display: none;">
+                        Filen får vara högst 100 MB. Välj en mindre fil.
+                    </div>
+                </div>
+            </div>
+
+            <div class="create-form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    Ladda upp lektion
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <a asp-controller="Lessons"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary btn-lg">
+                    Avbryt
+                </a>
+            </div>
+        </form>
+    </section>
+</div>
+
+<style>
+    .create-lesson-page {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 1.5rem 0 3rem;
+    }
+
+    .create-heading {
+        margin-bottom: 1.75rem;
+    }
+
+    .create-back-link {
+        display: inline-block;
+        margin-bottom: 1.75rem;
+        color: #294783;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .create-back-link:hover {
+        color: #008F7D;
+    }
+
+    .create-eyebrow {
+        color: #008F7D;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .create-heading h1 {
+        margin: 0.5rem 0;
+        color: #294783;
+        font-weight: 750;
+    }
+
+    .create-heading p {
+        margin-bottom: 0;
+        color: #667085;
+        line-height: 1.7;
+    }
+
+    .create-card {
+        overflow: hidden;
+        border: 1px solid #E3E8EF;
+        border-radius: 18px;
+        background: #FFFFFF;
+        box-shadow: 0 8px 28px rgba(41, 71, 131, 0.06);
+    }
+
+    .create-card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem 1.75rem;
+        border-bottom: 1px solid #E3E8EF;
+        background: #F3F8FC;
+    }
+
+    .create-icon {
+        display: flex;
+        width: 54px;
+        height: 54px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #E5FAF6;
+        font-size: 1.6rem;
+    }
+
+    .create-card-header h2 {
+        margin: 0 0 0.35rem;
+        color: #294783;
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+    .create-card-header p {
+        margin: 0;
+        color: #667085;
+        line-height: 1.6;
+    }
+
+    .create-form-body {
+        padding: 1.75rem;
+    }
+
+    .create-form-body .form-label {
+        color: #294783;
+        font-weight: 650;
+    }
+
+    .required-mark {
+        color: #008F7D;
+    }
+
+    .create-form-body .form-control,
+    .create-form-body .form-select {
+        min-height: 48px;
+        border-color: #D5DDE8;
+        border-radius: 9px;
+    }
+
+    .create-form-body textarea.form-control {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .create-form-body .form-control:focus,
+    .create-form-body .form-select:focus {
+        border-color: #00C7AD;
+        box-shadow: 0 0 0 0.2rem rgba(0, 199, 173, 0.15);
+    }
+
+    .field-validation {
+        display: block;
+        margin-top: 0.35rem;
+    }
+
+    .upload-area {
+        padding: 1.5rem;
+        border: 1px dashed #A8B8CC;
+        border-radius: 12px;
+        background: #F8FAFC;
+        text-align: center;
+    }
+
+    .upload-symbol {
+        display: flex;
+        width: 46px;
+        height: 46px;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.75rem;
+        border-radius: 50%;
+        background: #E5FAF6;
+        color: #008F7D;
+        font-size: 1.7rem;
+        font-weight: 700;
+    }
+
+    .upload-title {
+        margin-bottom: 0.35rem;
+        color: #294783;
+        font-weight: 700;
+    }
+
+    .upload-description {
+        margin-bottom: 1rem;
+        color: #667085;
+        font-size: 0.9rem;
+    }
+
+    .upload-area input[type="file"] {
+        width: 100%;
+        text-align: left;
+        background: #FFFFFF;
+    }
+
+    .upload-area .form-text {
+        margin-top: 0.75rem;
+        color: #667085;
+    }
+
+    .create-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 1.5rem 1.75rem;
+        border-top: 1px solid #E3E8EF;
+        background: #FAFBFD;
+    }
+
+    .create-form-actions .btn-primary {
+        background-color: #294783;
+        border-color: #294783;
+    }
+
+    .create-form-actions .btn-primary:hover {
+        background-color: #203967;
+        border-color: #203967;
+    }
+
+    .create-form-actions .btn-outline-secondary {
+        color: #294783;
+        border-color: #CBD5E1;
+    }
+
+    .create-form-actions .btn-outline-secondary:hover {
+        color: #FFFFFF;
+        background-color: #294783;
+        border-color: #294783;
+    }
+
+    @@media (max-width: 575.98px) {
+        .create-lesson-page {
+            padding-top: 1rem;
+        }
+
+        .create-card-header,
+        .create-form-body {
+            padding: 1.25rem;
+        }
+
+        .create-form-actions {
+            flex-direction: column;
+            padding: 1.25rem;
+        }
+
+        .create-form-actions .btn {
+            width: 100%;
+        }
+
+        .upload-area {
+            padding: 1rem;
+        }
+    }
+</style>
 
 <script>
     (() => {
         const maxFileSize = 100 * 1024 * 1024;
         const fileInput = document.getElementById("file");
         const errorMessage = document.getElementById("fileSizeError");
+
+        if (!fileInput || !errorMessage || !fileInput.form) {
+            return;
+        }
+
         const form = fileInput.form;
 
         function validateFileSize() {
@@ -68,10 +367,9 @@
             const isTooLarge = file && file.size > maxFileSize;
 
             errorMessage.style.display = isTooLarge ? "block" : "none";
+
             fileInput.setCustomValidity(
-                isTooLarge
-                    ? "Filen får vara högst 100 MB."
-                    : ""
+                isTooLarge ? "Filen får vara högst 100 MB." : ""
             );
 
             return !isTooLarge;

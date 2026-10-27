@@ -5,48 +5,275 @@
     ViewData["Title"] = "Lektionsdetaljer";
 }
 
-<h1 class="mb-4">Lektionsdetaljer</h1>
-
-<div class="card">
-    <div class="card-body">
-        <h2 class="card-title h4">@Model.Title</h2>
-
-        <p class="card-text">
-            @Model.Description
-        </p>
-
-        <dl class="row">
-            <dt class="col-sm-3">Åldersgrupp</dt>
-            <dd class="col-sm-9">@Model.AgeGroup</dd>
-
-            <dt class="col-sm-3">Lärare</dt>
-            <dd class="col-sm-9">@Model.TeacherName</dd>
-
-            <dt class="col-sm-3">Datum</dt>
-            <dd class="col-sm-9">
-                @Model.DateAdded.ToString("yyyy-MM-dd")
-            </dd>
-
-            <dt class="col-sm-3">Filnamn</dt>
-            <dd class="col-sm-9">@Model.FileName</dd>
-
-            <dt class="col-sm-3">Filstorlek</dt>
-            <dd class="col-sm-9">
-                @((Model.FileSize / 1024.0 / 1024.0).ToString("0.##")) MB
-            </dd>
-        </dl>
-
-        <a asp-controller="Lessons"
-           asp-action="Download"
-           asp-route-id="@Model.Id"
-           class="btn btn-primary">
-            Ladda ner fil
-        </a>
-
+<div class="lesson-details-page">
+    <div class="details-heading">
         <a asp-controller="Lessons"
            asp-action="Index"
-           class="btn btn-outline-secondary ms-2">
-            Tillbaka till biblioteket
+           class="back-link">
+            <span aria-hidden="true">←</span>
+            Tillbaka till lektionsbiblioteket
         </a>
+
+        <span class="details-eyebrow">LEKTIONSBIBLIOTEK</span>
+        <h1>Lektionsdetaljer</h1>
+        <p>Information och undervisningsmaterial för lektionen.</p>
     </div>
+
+    <article class="details-card">
+        <div class="details-card-header">
+            <div class="lesson-symbol" aria-hidden="true">📚</div>
+
+            <div>
+                <span class="details-label">LEKTION</span>
+                <h2>@Model.Title</h2>
+            </div>
+        </div>
+
+        <div class="details-description">
+            <h3>Beskrivning</h3>
+            <p>@Model.Description</p>
+        </div>
+
+        <div class="details-information">
+            <h3>Information om lektionen</h3>
+
+            <dl class="details-list">
+                <div class="details-row">
+                    <dt>Åldersgrupp</dt>
+                    <dd>@Model.AgeGroup</dd>
+                </div>
+
+                <div class="details-row">
+                    <dt>Lärare</dt>
+                    <dd>@Model.TeacherName</dd>
+                </div>
+
+                <div class="details-row">
+                    <dt>Datum</dt>
+                    <dd>@Model.DateAdded.ToString("yyyy-MM-dd")</dd>
+                </div>
+
+                <div class="details-row">
+                    <dt>Filnamn</dt>
+                    <dd class="details-filename">@Model.FileName</dd>
+                </div>
+
+                <div class="details-row">
+                    <dt>Filstorlek</dt>
+                    <dd>
+                        @((Model.FileSize / 1024.0 / 1024.0).ToString("0.##")) MB
+                    </dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="details-actions">
+            <a asp-controller="Lessons"
+               asp-action="Download"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary btn-lg">
+                <span aria-hidden="true">↓</span>
+                Ladda ner fil
+            </a>
+
+            <a asp-controller="Lessons"
+               asp-action="Index"
+               class="btn btn-outline-secondary btn-lg">
+                Tillbaka till biblioteket
+            </a>
+        </div>
+    </article>
 </div>
+
+<style>
+    .lesson-details-page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1.5rem 0 3rem;
+    }
+
+    .details-heading {
+        margin-bottom: 1.75rem;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 1.75rem;
+        color: #294783;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        color: #008F7D;
+    }
+
+    .details-eyebrow,
+    .details-label {
+        color: #008F7D;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .details-heading h1 {
+        margin: 0.5rem 0;
+        color: #294783;
+        font-weight: 750;
+    }
+
+    .details-heading p {
+        margin-bottom: 0;
+        color: #667085;
+    }
+
+    .details-card {
+        overflow: hidden;
+        border: 1px solid #E3E8EF;
+        border-radius: 18px;
+        background: #FFFFFF;
+        box-shadow: 0 8px 28px rgba(41, 71, 131, 0.06);
+    }
+
+    .details-card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.75rem;
+        border-bottom: 1px solid #E3E8EF;
+        background: #F3F8FC;
+    }
+
+    .lesson-symbol {
+        display: flex;
+        width: 58px;
+        height: 58px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: #E5FAF6;
+        font-size: 1.7rem;
+    }
+
+    .details-card-header h2 {
+        margin: 0.35rem 0 0;
+        color: #294783;
+        font-size: 1.5rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .details-description,
+    .details-information {
+        padding: 1.75rem;
+    }
+
+    .details-description {
+        border-bottom: 1px solid #E3E8EF;
+    }
+
+    .details-description h3,
+    .details-information h3 {
+        margin-bottom: 1rem;
+        color: #294783;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .details-description p {
+        margin-bottom: 0;
+        color: #667085;
+        line-height: 1.8;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .details-list {
+        margin: 0;
+    }
+
+    .details-row {
+        display: grid;
+        grid-template-columns: minmax(130px, 1fr) 2fr;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid #EEF1F5;
+    }
+
+    .details-row:last-child {
+        border-bottom: none;
+    }
+
+    .details-row dt {
+        color: #667085;
+        font-weight: 500;
+    }
+
+    .details-row dd {
+        margin: 0;
+        color: #294783;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .details-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 1.5rem 1.75rem;
+        border-top: 1px solid #E3E8EF;
+        background: #FAFBFD;
+    }
+
+    .details-actions .btn-primary {
+        background-color: #294783;
+        border-color: #294783;
+    }
+
+    .details-actions .btn-primary:hover {
+        background-color: #203967;
+        border-color: #203967;
+    }
+
+    .details-actions .btn-outline-secondary {
+        color: #294783;
+        border-color: #CBD5E1;
+    }
+
+    .details-actions .btn-outline-secondary:hover {
+        color: #FFFFFF;
+        background-color: #294783;
+        border-color: #294783;
+    }
+
+    @@media (max-width: 575.98px) {
+        .lesson-details-page {
+            padding-top: 1rem;
+        }
+
+        .details-card-header,
+        .details-description,
+        .details-information {
+            padding: 1.25rem;
+        }
+
+        .details-card-header h2 {
+            font-size: 1.25rem;
+        }
+
+        .details-row {
+            grid-template-columns: 1fr;
+            gap: 0.35rem;
+        }
+
+        .details-actions {
+            flex-direction: column;
+            padding: 1.25rem;
+        }
+
+        .details-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
