@@ -23,6 +23,8 @@ public class Lesson
     [Required(ErrorMessage = "Lärares namn är obligatoriskt")]
     [StringLength(100)]
     public string TeacherName { get; set; } = string.Empty;
+    [StringLength(450)]
+    public string? TeacherId { get; set; }
 
     public DateTime DateAdded { get; set; } = DateTime.Now;
 
