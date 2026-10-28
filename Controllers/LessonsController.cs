@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Sondagsskola.Data;
 using Sondagsskola.Models;
 using Sondagsskola.Services;
+using System.Security.Claims;
 
 namespace Sondagsskola.Controllers;
 
@@ -113,6 +114,7 @@ public class LessonsController : Controller
         ModelState.Remove(nameof(Lesson.FileContent));
         ModelState.Remove(nameof(Lesson.DateAdded));
         ModelState.Remove(nameof(Lesson.TeacherName));
+        ModelState.Remove(nameof(Lesson.TeacherId));
 
         if (file is null )
         {
@@ -194,11 +196,46 @@ public class LessonsController : Controller
         lesson.FileContent = memoryStream.ToArray();
         lesson.DateAdded = DateTime.Now;
         lesson.TeacherName = User.Identity?.Name ?? "Okänd lärare";
+        lesson.TeacherId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         _context.Lessons.Add(lesson);
 
         await _context.SaveChangesAsync(cancellationToken);
 
         return RedirectToAction(nameof(Create));
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Administratör,Lärare")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var lesson = await _context.Lessons
+            .FirstOrDefaultAsync(lesson => lesson.Id == id, cancellationToken);
+
+        if (lesson is null)
+        {
+            return NotFound();
+        }
+
+        if (!User.IsInRole("Administratör"))
+       {
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(currentUserId) ||
+                string.IsNullOrEmpty(lesson.TeacherId) ||
+                lesson.TeacherId != currentUserId)
+            {
+                return Forbid();
+            }
+        }
+
+        _context.Lessons.Remove(lesson);
+
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return RedirectToAction(nameof(Index));
     }
 }

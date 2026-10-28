@@ -3,6 +3,14 @@
 
 @{
     ViewData["Title"] = "Lektionsdetaljer";
+    var currentUserId = User.FindFirst(
+    System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+    var canDeleteLesson =
+        User.IsInRole("Administratör") ||
+        (User.IsInRole("Lärare") &&
+        !string.IsNullOrEmpty(currentUserId) &&
+         currentUserId == Model.TeacherId);
 }
 
 <div class="lesson-details-page">
@@ -81,6 +89,21 @@
                class="btn btn-outline-secondary btn-lg">
                 Tillbaka till biblioteket
             </a>
+
+            @if (canDeleteLesson)
+            {
+                <form asp-controller="Lessons"
+                  asp-action="Delete"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  onsubmit="return confirm('Är du säker på att du vill ta bort lektionen? Åtgärden kan inte ångras.');">
+
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <span aria-hidden="true">🗑</span>
+                        Ta bort lektion
+                    </button>
+                </form>
+            }
         </div>
     </article>
 </div>
